@@ -1,0 +1,211 @@
+/* ───── показ вправи з рукою ───── */
+.how {
+  gap: 10px;
+  padding: 8px 0 16px;
+}
+.how p {
+  font-size: 16px;
+  line-height: 1.42;
+}
+.demo {
+  position: relative;
+  height: 290px;
+  margin: 4px 0;
+  border-radius: 24px;
+  background: #fff;
+  border: 1px solid var(--line);
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  pointer-events: none;
+}
+.demo .scene {
+  position: absolute;
+  inset: 46px 0 0;
+  padding: 8px 18px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.demo .cap {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 46px;
+  padding: 0 14px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.25;
+  background: #fdeee8;
+}
+.demo .cap.ok {
+  color: #14698c;
+  background: #e4f2f7;
+}
+.demo .cap.no {
+  color: #b3202f;
+  background: #fde4e6;
+}
+.hand {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 58px;
+  height: auto;
+  transition: transform 0.52s var(--ease);
+  filter: drop-shadow(0 5px 6px #35131f33);
+  z-index: 3;
+}
+.hand g {
+  transform-origin: 28px 60px;
+}
+/* ті самі деталі, що й у вправах, але менші */
+.demo .lens {
+  width: 112px;
+  flex: none;
+}
+.demo .lens.lit {
+  box-shadow: 0 0 44px 10px rgba(var(--glow), 0.5);
+}
+.demo .big {
+  font-size: 40px;
+}
+.demo .two {
+  max-width: 260px;
+  gap: 8px;
+}
+.demo .two button {
+  min-height: 40px;
+  border-radius: 13px;
+  font-size: 14px;
+}
+.demo .two .i {
+  width: 24px;
+  height: 24px;
+}
+.demo .wide {
+  max-width: 220px;
+  min-height: 42px;
+  border-radius: 14px;
+  font-size: 15px;
+}
+.demo .grid {
+  width: 206px;
+  gap: 5px;
+}
+.demo .grid button {
+  font-size: 17px;
+}
+.demo .pad {
+  grid-template-columns: repeat(5, 1fr);
+  width: 250px;
+  gap: 7px;
+}
+.demo .pad button {
+  height: 40px;
+  border-radius: 12px;
+  font-size: 16px;
+}
+.demo .slots i {
+  width: 42px;
+  height: 50px;
+  border-radius: 13px;
+  font-size: 24px;
+}
+.past {
+  display: flex;
+  gap: 7px;
+}
+.past i {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font: 500 15px var(--disp);
+  background: #f8ebe6;
+  transition: 0.25s;
+}
+.past .same {
+  background: var(--data);
+  color: #fff;
+  transform: scale(1.12);
+}
+.balls {
+  position: absolute;
+  inset: 8px;
+}
+.balls i {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  margin: 0;
+  border-radius: 50%;
+  background: #cf9aa8;
+  transition:
+    left 2.2s ease-in-out,
+    top 2.2s ease-in-out,
+    background 0.3s,
+    box-shadow 0.3s;
+}
+.balls .on {
+  background: #ee4f22;
+  box-shadow: 0 0 18px rgba(255, 110, 60, 0.8);
+}
+
+/* ───── титул частини ───── */
+.part {
+  align-items: center;
+  text-align: center;
+}
+.part p {
+  max-width: 24em;
+}
+.steps {
+  display: flex;
+  gap: 56px;
+  margin-bottom: 34px;
+  position: relative;
+}
+.steps::before {
+  content: '';
+  position: absolute;
+  left: 25%;
+  right: 25%;
+  top: 25px;
+  height: 2px;
+  background: var(--line);
+}
+.steps div {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  width: 92px;
+  font-weight: 600;
+  color: var(--mute);
+}
+.steps i {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font: 500 20px var(--disp);
+  background: var(--s2);
+}
+.steps .now {
+  color: var(--ink);
+}
+.steps .now i {
+  background: #c4411e;
+  color: #fff;
+}
+.steps .done i {
+  background: var(--data);
+  color: #fff;
+}

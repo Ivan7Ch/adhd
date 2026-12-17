@@ -1,0 +1,303 @@
+/* сцена тесту: нічого зайвого не рухається */
+#stage {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  background: #fffaf8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  padding: calc(10px + env(safe-area-inset-top)) 14px calc(18px + env(safe-area-inset-bottom));
+}
+#stage > * {
+  width: 100%;
+  max-width: 520px;
+}
+.shead {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 44px;
+  flex: none;
+}
+.shead .track {
+  height: 3px;
+  background: #f6ddd4;
+}
+.shead .track i {
+  box-shadow: none;
+  background: #eda48c;
+}
+.field {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  position: relative;
+}
+.lens {
+  width: min(74vw, 290px, 42vh);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  position: relative;
+  background: #fff;
+  box-shadow: 0 0 0 1.5px #f3d2c7;
+}
+.lens > * {
+  grid-area: 1/1;
+}
+.big {
+  font: 500 min(21vw, 86px)/1 var(--disp);
+  color: var(--ink);
+}
+.fade {
+  animation: fade 3s linear both;
+}
+@keyframes fade {
+  0%,
+  18% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.lens svg {
+  width: 46%;
+  height: 46%;
+  filter: drop-shadow(0 0 16px rgba(var(--glow), 0.5));
+}
+.lens.lit {
+  background: radial-gradient(circle at 40% 32%, #ffb07a, #ff7d42 50%, #ee4f22);
+  box-shadow: 0 0 90px 24px rgba(var(--glow), 0.5);
+  color: #3a1522;
+}
+.lens.lit .big {
+  color: #3a1522;
+  text-shadow: none;
+}
+.lens.stop {
+  background: radial-gradient(circle, #ff8a90, #e2465a);
+  box-shadow: 0 0 0 5px var(--hot);
+}
+.ask {
+  font: 600 21px/1.35 var(--body);
+  text-align: center;
+  max-width: 22em;
+}
+.say {
+  min-height: 30px;
+  font-weight: 600;
+  text-align: center;
+  color: var(--mute);
+  flex: none;
+}
+.say.ok {
+  color: var(--light);
+}
+.say.no {
+  color: var(--hot);
+}
+.pad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+  width: min(100%, 300px);
+}
+.pad button {
+  height: 58px;
+  border-radius: 17px;
+  background: var(--s2);
+  font: 500 22px var(--disp);
+  text-align: center;
+  box-shadow: 0 2px 0 #eec3b6;
+}
+.slots {
+  display: flex;
+  gap: 10px;
+}
+.slots i {
+  width: 58px;
+  height: 70px;
+  border-radius: 17px;
+  background: #fff;
+  box-shadow: inset 0 2px 10px #7a2a1033;
+  display: grid;
+  place-items: center;
+  font: 500 34px var(--disp);
+}
+.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  width: 100%;
+  flex: none;
+}
+.two button {
+  min-height: 74px;
+  border-radius: 20px;
+  background: var(--s2);
+  text-align: center;
+  font-weight: 700;
+  font-size: 18px;
+  box-shadow: 0 3px 0 #eec3b6;
+}
+.two .i {
+  width: 34px;
+  height: 34px;
+  display: block;
+  margin: auto;
+}
+.wide {
+  width: 100%;
+  min-height: 84px;
+  border-radius: 22px;
+  background: #f9c9b8;
+  text-align: center;
+  font-weight: 700;
+  font-size: 19px;
+  box-shadow: 0 4px 0 #e3a48f;
+  flex: none;
+}
+.grid {
+  border-radius: 12px;
+  display: grid;
+  gap: 4px;
+  width: min(100%, 62vh);
+  aspect-ratio: 1;
+}
+.grid button {
+  border-radius: 9px;
+  background: var(--s1);
+  text-align: center;
+  font-weight: 600;
+  font-size: clamp(15px, 4.4vw, 21px);
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 1px 3px #7a2a1033;
+}
+.grid .err {
+  background: var(--hot);
+  color: #fff;
+  position: relative;
+  z-index: 2;
+}
+.ghud {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: min(100%, 62vh);
+}
+.ghud b {
+  font: 500 34px/1 var(--disp);
+  margin-left: 8px;
+  color: var(--light);
+}
+.lamps {
+  display: flex;
+  gap: 7px;
+}
+.lamps i {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: linear-gradient(90deg, var(--light) calc(var(--f) * 100%), #f3d2c7 0);
+}
+canvas {
+  width: 100%;
+  flex: 1;
+  border-radius: 26px;
+  background: #fff;
+  box-shadow: inset 0 0 50px #7a2a1033;
+}
+.count {
+  font: 400 30vw/1 var(--disp);
+  animation: cnt 0.7s var(--ease) both;
+}
+@media (min-width: 520px) {
+  .count {
+    font-size: 150px;
+  }
+}
+@keyframes cnt {
+  from {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+/* вимкнена лампа у вправі «Спалах» */
+.lens.off {
+  background: radial-gradient(circle at 40% 32%, #e6e1e3, #c9c1c5 60%, #b3a9ae);
+  box-shadow: 0 0 0 1.5px #b3a9ae;
+}
+.rule {
+  min-height: 1.5em;
+}
+.ask {
+  border-radius: 18px;
+  padding: 4px 10px;
+}
+.shead .small {
+  white-space: nowrap;
+}
+
+/* ───── відгук ───── */
+#stage > .edge {
+  position: absolute;
+  inset: 0;
+  max-width: none;
+  opacity: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 70px 14px rgba(216, 57, 74, 0.55);
+}
+.ripple {
+  position: absolute;
+  width: 76px;
+  height: 76px;
+  margin: -38px 0 0 -38px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: rgba(var(--glow), 0.3);
+  border: 2px solid rgba(191, 63, 34, 0.5);
+  animation: ripple 0.55s ease-out both;
+}
+#stage > .ripple {
+  width: 76px;
+}
+@keyframes ripple {
+  from {
+    transform: scale(0.2);
+  }
+  to {
+    transform: scale(1.3);
+    opacity: 0;
+  }
+}
+.tick {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: var(--data);
+}
+.tick .i {
+  width: 46px;
+  height: 46px;
+  stroke-width: 2.6;
+  stroke-dasharray: 24;
+  animation: draw 0.5s 0.1s ease-out both;
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 24;
+  }
+}

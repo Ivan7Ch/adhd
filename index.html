@@ -2,8 +2,8 @@
 <html lang="uk">
 <head>
 <meta charset="utf-8">
-<title>Промінь: перевірка уваги</title>
-<meta name="claude:search" content="Мобільний застосунок українською для самоперевірки уваги: опитувальник і 10 коротких інтерактивних тестів (останнє число, таблиця Шульте 1-64, Go/No-Go, швидкість реакції, Струп, 2-back, стоп-сигнал, зміна правила, відчуття часу, стеження за кульками). Наприкінці звіт з оцінками, діаграмами й поясненнями. Світлий персиковий фон, сонячне кільце з 10 сегментів.">
+<title>Перевірка уваги</title>
+<meta name="claude:search" content="Самоперевірка уваги українською на 15 хвилин: запитання про звички та 10 вправ поспіль, потім результати. Три екрани: старт з однією кнопкою, суцільний тест, результати з кількістю правильних і неправильних відповідей, часом, поясненням і рекомендаціями. Світлий мінімалістичний вигляд.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#fff3ee">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@300;400;500;600&display=swap">
 <style>
 :root{color-scheme:light;
- --bg:#fff3ee;--s1:#fff;--s2:#fbe1d8;--line:#efcabe;--data:#1f86ad;
+ --bg:#fffaf8;--s1:#fff;--s2:#fbe1d8;--line:#efcabe;--data:#1f86ad;
  --ink:#35131f;--mute:#7a5562;
  --light:#bf3f22;--glow:255,138,92;--hot:#d8394a;--cool:#1f86ad;
  --disp:Unbounded,"Arial Rounded MT Bold",system-ui,sans-serif;--body:Onest,system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -19,7 +19,7 @@
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html{background:var(--bg);-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);overflow-x:clip;overscroll-behavior-y:none}
-body::before{content:"";position:fixed;inset:-20vh -20vw auto;height:90vh;pointer-events:none;z-index:-1;
+body::before{content:none;position:fixed;inset:-20vh -20vw auto;height:90vh;pointer-events:none;z-index:-1;
  background:radial-gradient(closest-side,rgba(var(--glow),.17),transparent 75%);transition:opacity .8s}
 body.testing::before{opacity:0}
 #app{max-width:520px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;
@@ -27,15 +27,15 @@ body.testing::before{opacity:0}
 #app>*{animation:rise .55s var(--ease) both}
 #app>*:nth-child(2){animation-delay:.06s}#app>*:nth-child(3){animation-delay:.12s}#app>*:nth-child(n+4){animation-delay:.18s}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}}
-h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--disp);font-weight:500;line-height:1.18;text-wrap:balance}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--body);font-weight:600;line-height:1.2;letter-spacing:-.015em;text-wrap:balance}
 h1{font-size:clamp(25px,7.4vw,33px)}h2{font-size:20px}h3{font-size:16px}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation;text-align:inherit}
 :focus-visible{outline:3px solid var(--cool);outline-offset:3px;border-radius:10px}
 .mute{color:var(--mute)}.small{font-size:14px}
 .cta{display:block;width:100%;min-height:58px;padding:14px 22px;border-radius:20px;text-align:center;font-weight:700;font-size:17px;color:#fff;
- background:linear-gradient(180deg,#d04a27,#b93a1a);
- box-shadow:0 1px 0 #fff5 inset,0 10px 34px -8px rgba(var(--glow),.6),0 2px 6px #7a2a1033;transition:transform .18s var(--ease),box-shadow .25s}
-.cta:active{transform:scale(.975);box-shadow:0 4px 16px -6px rgba(var(--glow),.6)}
+ background:#c4411e;
+ transition:transform .18s var(--ease),box-shadow .25s}
+.cta:active{transform:scale(.98)}
 .ghost{display:block;width:100%;min-height:50px;padding:12px 18px;border-radius:18px;text-align:center;font-weight:600;background:var(--s1);border:1px solid var(--line);transition:background .2s,transform .18s}
 .ghost:active{transform:scale(.98);background:var(--s2)}
 .link{min-height:44px;padding:8px 4px;font-weight:600;color:var(--light);text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(var(--glow),.4)}
@@ -45,25 +45,14 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .ic{width:44px;height:44px;display:grid;place-items:center;border-radius:14px;margin-left:-8px}
 svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
-/* кільце */
-.ringbox{position:relative;width:min(100%,370px);margin:4px auto 10px;aspect-ratio:1}
-.ringbox svg.ring{width:100%;height:100%;overflow:visible;display:block}
-.seg{transform-origin:0 0;transition:fill .5s}
-.seg.on{filter:drop-shadow(0 0 5px rgba(var(--glow),.55));animation:bloom .8s var(--ease) both}
-.seg.next{animation:pulse 2.4s ease-in-out infinite}
-@keyframes bloom{from{transform:scale(.62);opacity:0}}
-@keyframes pulse{50%{fill:#ffb397}}
-.orb{position:absolute;inset:29%;border-radius:50%;display:grid;place-content:center;text-align:center;color:#3a1522;
- background:radial-gradient(circle at 38% 30%,#fff8f2,#ffdcc4 38%,#ffb48f 78%,#f3906f);
- box-shadow:0 0 34px 6px rgba(var(--glow),.5),0 0 110px 26px rgba(var(--glow),.26),inset 0 -8px 22px #d5604a55;animation:breathe 5.5s ease-in-out infinite}
-@keyframes breathe{50%{box-shadow:0 0 46px 12px rgba(var(--glow),.62),0 0 140px 44px rgba(var(--glow),.32),inset 0 -8px 22px #d5604a55;transform:scale(1.025)}}
-.orb.calm{animation:none;box-shadow:0 6px 18px -4px #7a2a1055,inset 0 -8px 22px #d5604a44}.seg.on{filter:none}.orb b{font:500 clamp(30px,10vw,42px)/1 var(--disp)}.orb span{font-size:14px;font-weight:600;margin-top:5px}
-
-.seg2{display:grid;grid-template-columns:1fr 1fr;background:#fbe1d8;border-radius:18px;padding:4px;box-shadow:inset 0 2px 8px #7a2a1033}
-.seg2 button{min-height:52px;border-radius:15px;text-align:center;font-weight:600;line-height:1.2;color:var(--mute);transition:.25s}
-.seg2 small{display:block;font-weight:500;font-size:13px}
-.seg2 [aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 3px 12px #7a2a1033}
-
+.start{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:16px;padding-bottom:30px}.start p{max-width:21em}
+.sun{width:132px;aspect-ratio:1;border-radius:50%;margin-bottom:22px;background:radial-gradient(circle at 38% 30%,#fff3ea,#ffcfb0 40%,#ff9b6f 82%,#f5804f);box-shadow:0 0 60px 10px rgba(var(--glow),.35);animation:breathe 5.5s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.04);box-shadow:0 0 80px 22px rgba(var(--glow),.42)}}
+.fine{text-align:center;margin-top:14px}.q p{font-size:17px}
+.nums{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:12px;margin:22px 0 26px}.nums b{display:block;font:500 clamp(32px,10vw,44px)/1 var(--disp)}.nums span{color:var(--mute);font-size:15px}.nums div{display:grid;gap:7px;align-content:start}
+.tbl{border-top:1px solid var(--line)}.th,.tbl summary{display:grid;grid-template-columns:minmax(0,1fr) 2.6em 2.2em 3em;gap:8px;align-items:center;text-align:right;min-height:50px;padding:6px 0;font-variant-numeric:tabular-nums}.th{font-size:14px;color:var(--mute);min-height:36px}.th>:first-child,.tbl summary>:first-child{text-align:left}
+.tbl details{border-top:1px solid #f6ddd4}.tbl .body{padding:4px 0 24px}.tbl summary b{font-weight:600}
+.lead{color:var(--ink)!important}.lampset{margin:16px 0}.lampset>div:first-child{display:flex;justify-content:space-between;gap:10px;margin-bottom:7px}.lampset b{white-space:nowrap;font-weight:600}.plain .hb{grid-template-columns:minmax(0,8.6em) 1fr 4em}.sec p+p{margin-top:-6px}
 .group{margin-top:22px}.group>h3{margin-bottom:8px;display:flex;justify-content:space-between;align-items:baseline}
 .group>h3 span{font:500 14px var(--body);color:var(--mute)}
 .rows{background:var(--s1);border-radius:22px;overflow:hidden;box-shadow:0 14px 34px -18px #7a2a1033}
@@ -80,27 +69,26 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stro
 .q{flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:24px 0}
 .q h1{font-size:clamp(21px,6.2vw,27px);line-height:1.28}
 .opts{display:grid;gap:9px}
-.opt{display:flex;align-items:center;gap:14px;min-height:56px;padding:10px 18px;border-radius:18px;background:var(--s1);border:1px solid transparent;font-weight:600;transition:.18s}
+.opt{display:flex;align-items:center;gap:14px;min-height:56px;padding:10px 18px;border-radius:18px;background:var(--s1);border:1px solid transparent;font-weight:600;transition:.18s;border-color:#f3dcd4}
 .opt i{width:13px;height:13px;border-radius:50%;background:var(--light);opacity:calc(.14 + var(--o)*.86);box-shadow:0 0 calc(var(--o)*16px) rgba(var(--glow),.9)}
 .opt[aria-pressed=true]{background:var(--s2);border-color:var(--light)}.opt:active{transform:scale(.98)}
 
 /* сцена тесту: нічого зайвого не рухається */
-#stage{position:fixed;inset:0;z-index:5;background:#fff8f5;display:flex;flex-direction:column;align-items:center;user-select:none;-webkit-user-select:none;touch-action:none;
+#stage{position:fixed;inset:0;z-index:5;background:#fffaf8;display:flex;flex-direction:column;align-items:center;user-select:none;-webkit-user-select:none;touch-action:none;
  padding:calc(10px + env(safe-area-inset-top)) 14px calc(18px + env(safe-area-inset-bottom))}
 #stage>*{width:100%;max-width:520px}
 .shead{display:flex;align-items:center;gap:14px;height:44px;flex:none}
 .shead .track{height:3px;background:#f6ddd4}.shead .track i{box-shadow:none;background:#eda48c}
-.quit{min-height:44px;padding:0 12px;font-weight:600;font-size:14px;color:var(--mute);border-radius:12px}.quit.sure{background:var(--hot);color:#fff}
 .field{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;position:relative}
 .lens{width:min(74vw,290px,42vh);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;position:relative;
- background:radial-gradient(circle,#fff,#fff1eb 62%,#ffdfd3);box-shadow:0 18px 50px -20px #7a2a1044,0 0 0 1px #f6cfc1,0 0 60px -10px rgba(var(--glow),.16)}
+ background:#fff;box-shadow:0 0 0 1.5px #f3d2c7}
 .lens>*{grid-area:1/1}.big{font:500 min(21vw,86px)/1 var(--disp);color:var(--ink)}
 .fade{animation:fade 3s linear both}@keyframes fade{0%,18%{opacity:1}100%{opacity:0}}
 .lens svg{width:46%;height:46%;filter:drop-shadow(0 0 16px rgba(var(--glow),.5))}
 .lens.lit{background:radial-gradient(circle at 40% 32%,#ffb07a,#ff7d42 50%,#ee4f22);box-shadow:0 0 90px 24px rgba(var(--glow),.5);color:#3a1522}
 .lens.lit .big{color:#3a1522;text-shadow:none}
 .lens.stop{background:radial-gradient(circle,#ff8a90,#e2465a);box-shadow:0 0 0 5px var(--hot)}
-.ask{font:500 19px/1.35 var(--disp);text-align:center;max-width:22em}
+.ask{font:600 21px/1.35 var(--body);text-align:center;max-width:22em}
 .say{min-height:30px;font-weight:600;text-align:center;color:var(--mute);flex:none}.say.ok{color:var(--light)}.say.no{color:var(--hot)}
 .pad{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;width:min(100%,300px)}
 .pad button{height:58px;border-radius:17px;background:var(--s2);font:500 22px var(--disp);text-align:center;box-shadow:0 2px 0 #eec3b6}.pad button:active,.two button:active{background:#f3bfae}
@@ -191,51 +179,50 @@ const lens=(x='',c='')=>`<div class="lens ${c}">${x}</div>`;
 const SHAPES={circle:'<circle cx="12" cy="12" r="8"/>',square:'<rect x="4.5" y="4.5" width="15" height="15" rx="1"/>',tri:'<path d="M12 4l9 16H3z"/>',diamond:'<path d="M12 2.5l9 9.5-9 9.5L3 12z"/>',drop:'<path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/>',x:'<path d="M5 5l14 14M19 5L5 19" stroke="#e2572f" stroke-width="4.5" stroke-linecap="round"/>'};
 const COL={r:['Червоний','#e0262f'],b:['Синій','#1f62e6'],g:['Зелений','#14944a'],k:['Чорний','#1b1b1b']};
 const T={
-last:{name:'Останнє число',dom:'sustain',min:[4,1.5],hint:'Стежити за екраном і назвати останнє число',
- how:['Числа з’являються через випадкові паузи, від 1 до 10 секунд, і повільно гаснуть.','У випадковий момент екран запитає, яке число було останнім.','Запитань буде кілька, і вгадати, коли саме, не вийде.'],
- p:{full:{gaps:[10,12,18,20,25,30,45,80]},short:{gaps:[9,11,14,22,34]},try:{gaps:[7,9]}},
+last:{name:'Останнє число',dom:'sustain',
+ how:['Числа з’являються через випадкові паузи, від 1 до 10 секунд, і повільно гаснуть.','У випадковий момент екран запитає, яке число було останнім.','Якщо відповідь неправильна, тест запитає, де були твої думки.'],
+ p:{gaps:[8,11,15,21,30]},
  async run(c){const out=[];let cur=0,prev=0;
   for(const [i,g] of shuffle(c.p.gaps).entries()){
    const f=c.html(lens()),t0=now();let n=0;await c.sleep(900);
    for(;;){prev=cur;do cur=int(10,99);while(cur===prev);n++;
     $('.lens',f).innerHTML=`<div class="big fade">${cur}</div>`;
     const el=(now()-t0)/1000,d=n<2?rnd(1,3):1+9*rnd()**1.8;
-    if(n>1&&el+d+3.2>g){await c.sleep(3200+rnd(2500));break}await c.sleep(d*1000)}
+    if(n>1&&el+d+3.2>g){await c.sleep(3100+rnd(600));break}await c.sleep(d*1000)}
    const a=await askNumber(c),type=a===cur?'ok':a===prev?'prev':a&&(Math.floor(a/10)===Math.floor(cur/10)||a%10===cur%10)?'near':a?'other':'none';
    let mind=null;
-   if(c.practice){c.fb(type==='ok','Правильно',`Було ${cur}`);await c.sleep(1400);c.say()}
-   else if(i%2===0||type!=='ok'){c.html(`<p class="ask">Де щойно були твої думки?</p><div class="opts" style="width:100%">${[['on','На тесті'],['off','Десь в іншому місці'],['blank','Ні про що не думалося']].map(o=>`<button class="opt" data-v="${o[0]}">${o[1]}</button>`).join('')}</div>`);
-    mind=(await c.press(Infinity,e=>['on','off','blank'].includes(e.v))).v}
+   if(type==='ok'){c.html('<p class="ask">Правильно</p>');await c.sleep(900)}
+   else{c.html(`<p class="ask">Неправильно. Останнім було ${cur}</p><p>Де були твої думки?</p><div class="opts" style="width:100%">${[['off','Десь в іншому місці'],['blank','Ні про що не думалося'],['forgot','Число було помічене, але забулося'],['on','На тесті, це випадкова помилка']].map(o=>`<button class="opt" data-v="${o[0]}">${o[1]}</button>`).join('')}</div>`);
+    mind=(await c.press(Infinity,e=>['on','off','blank','forgot'].includes(e.v))).v}
    out.push({gap:g,cur,a,type,mind})}
   return{out}},
- score({out}){const n=out.length,k=t=>out.filter(o=>o.type===t).length,ok=k('ok'),acc=(ok+.5*k('near'))/n,m=out.filter(o=>o.mind),off=m.filter(o=>o.mind!=='on').length;
+ score({out}){const n=out.length,k=t=>out.filter(o=>o.type===t).length,ok=k('ok'),acc=(ok+.5*k('near'))/n,m=out.filter(o=>o.mind),off=m.filter(o=>o.mind==='off'||o.mind==='blank').length,fg=m.filter(o=>o.mind==='forgot').length;
   const h=n>>1,a=out.slice(0,h).filter(o=>o.type==='ok').length/h,b=out.slice(-h).filter(o=>o.type==='ok').length/h;
-  return{s:sc(acc,.3,1),facts:[['Правильних відповідей',`${ok} з ${n}`],['Названо попереднє число',k('prev')],['Помилка в одній цифрі',k('near')],['Зовсім інше або без відповіді',k('other')+k('none')],['Думки були не на тесті',m.length?`${off} з ${m.length}`:'–']],
-  say:`Правильно названо ${ok} з ${n} останніх чисел.`+(k('prev')?` ${pl(k('prev'),'раз','рази','разів')} названо попереднє число: останнє пройшло повз увагу.`:'')+(b<a-.2?' У другій половині точність впала, тобто увага виснажувалася.':'')+(off&&off>=m.length/2?' Думки часто були десь в іншому місці.':''),
+  return{s:sc(acc,.3,1),facts:[['Правильних відповідей',`${ok} з ${n}`],['Названо попереднє число',k('prev')],['Помилка в одній цифрі',k('near')],['Зовсім інше або без відповіді',k('other')+k('none')],['Помилки, коли думки були не на тесті',off],['Помилки, коли число забулося',fg]],
+  say:`Правильно названо ${ok} з ${n} останніх чисел.`+(k('prev')?` ${pl(k('prev'),'раз','рази','разів')} названо попереднє число: останнє пройшло повз увагу.`:'')+(b<a-.2?' У другій половині точність впала, тобто увага виснажувалася.':'')+(off&&off>=fg?' Під час помилок думки здебільшого були не на тесті.':fg?' Числа були помічені, але швидко забувалися: це більше про короткочасну пам’ять, ніж про увагу.':''),
   fig:fig('Кожне запитання: скільки секунд тривало чекання і чи була відповідь правильною',out.map((o,i)=>hb(`${i+1}. ${o.gap} с`,o.gap/Math.max(...out.map(q=>q.gap))*100,({ok:'✓ '+o.cur,prev:'✕ попереднє',near:'≈ майже',other:'✕ інше',none:'✕ забуто'})[o.type],o.type==='ok'?'':'var(--hot)')).join(''))}},
  low:'Увага «відпливає», коли довго нічого не відбувається. Труднощі з монотонними завданнями є серед типових ознак неуважного типу РДУГ.',good:'Увага тримається навіть тоді, коли нудно й незрозуміло, чого чекати.',else:'Так само діють недосип, втома, нудьга та тривожні думки.'},
 
-gonogo:{name:'Не натисни',dom:'control',min:[3,1.2],hint:'Натискати на все, крім хрестика',
- how:['Фігури швидко змінюють одна одну.','Натискай на екран щоразу, коли бачиш фігуру.','Коли з’являється хрестик, не натискай.'],
- p:{full:{n:140},short:{n:56},try:{n:12}},
+gonogo:{name:'Не натисни',dom:'control',
+ how:['Фігури з’являються по одній, без поспіху.','Натискай на екран щоразу, коли бачиш фігуру.','Коли з’являється хрестик, не натискай.'],
+ p:{n:30},
  async run(c){const n=c.p.n,k=Math.round(n*.2),no=new Set;while(no.size<k){const i=int(2,n-1);if(!no.has(i-1)&&!no.has(i+1))no.add(i)}
   const tr=[];const f=c.html(lens()),L=$('.lens',f);await c.sleep(600);
   for(let i=0;i<n;i++){const x=no.has(i),s=x?'x':pick(['circle','square','tri','diamond','drop']);
    L.innerHTML=`<svg viewBox="0 0 24 24" fill="#e2572f">${SHAPES[s]}</svg>`;const t=await c.paint();
-   let r=await c.press(380);L.innerHTML='';const left=1150+rnd(220)-(now()-t);let l=left;
-   if(!r){r=await c.press(left);l=1150-(now()-t)}if(l>0)await c.sleep(l);
+   const end=t+2500+rnd(700);let r=await c.press(1900);L.innerHTML='';if(!r)r=await c.press(end-now());const l=end-now();if(l>0)await c.sleep(l);
    tr.push({no:x,rt:r?r.t-t:null});c.progress((i+1)/n);c.fb(x?!r:!!r,x?'Так, хрестик пропускаємо':'Добре',x?'На хрестик не натискай':'Тут треба було натиснути')}
   return{tr}},
  score({tr}){const no=tr.filter(t=>t.no),go=tr.filter(t=>!t.no),com=no.filter(t=>t.rt!==null).length,om=go.filter(t=>t.rt===null).length,rts=go.filter(t=>t.rt>120).map(t=>t.rt),v=cv(rts),cr=com/no.length,or=om/go.length;
   let s=(.5*sc(cr,.7,.08)+.25*sc(or,.15,0)+(v?.25*sc(v,.42,.18):0))*(1-or);if(or>.4||cr>.95)s=Math.min(s,2);
-  return{s,cv:rts.length>9?v:null,facts:[['Зайві натискання на хрестик',`${com} з ${no.length}`],['Пропущені фігури',`${om} з ${go.length}`],['Типова реакція',ms(median(rts))],['Розкид реакції',pct(v)]],
+  return{s,facts:[['Зайві натискання на хрестик',`${com} з ${no.length}`],['Пропущені фігури',`${om} з ${go.length}`],['Типова реакція',ms(median(rts))],['Розкид реакції',pct(v)]],
   say:`На хрестик палець зірвався ${pl(com,'раз','рази','разів')} з ${no.length}, пропущено ${pl(om,'фігуру','фігури','фігур')} з ${go.length}.`+(cr>.35&&median(rts)<380?' Темп був дуже швидкий, тож рука випереджала рішення.':or>.08?' Пропуски звичайних фігур кажуть більше про неуважність, ніж про імпульсивність.':''),
   fig:trace('Швидкість кожного натискання. Коралові точки: помилкове натискання на хрестик',tr.map((t,i)=>({v:t.rt,bad:t.no&&t.rt!==null,tip:`Спроба ${i+1}: ${t.rt===null?(t.no?'правильно без натискання':'пропуск'):ms(t.rt)+(t.no?', помилка':'')}`})))}},
  low:'Важко зупинити вже звичну дію. Це буває при імпульсивності, одній з груп ознак РДУГ.',good:'Гальма спрацьовують вчасно: звичний рух вдається стримати.',else:'Поспіх, азарт або бажання пройти швидше дають таку саму картину.'},
 
-stroop:{name:'Колір чи слово',dom:'flex',min:[1.5,.8],hint:'Обрати колір літер, а не прочитане слово',
+stroop:{name:'Колір чи слово',dom:'flex',
  how:['На екрані слово, наприклад «СИНІЙ», але надруковане іншим кольором.','Обери, яким кольором воно надруковане. Значення слова не важливе.','Якщо погано розрізняєш кольори, пропусти цей тест.'],
- p:{full:{n:48},short:{n:24},try:{n:6}},
+ p:{n:20},
  async run(c){const ks=Object.keys(COL),n=c.p.n,list=shuffle([...Array(n)].map((_,i)=>i%2)),tr=[];
   const f=c.html(lens()+`<div class="two">${ks.map(k=>`<button data-v="${k}">${COL[k][0]}</button>`).join('')}</div>`),L=$('.lens',f);
   for(const [i,same] of list.entries()){L.innerHTML='';await c.sleep(420);const ink=pick(ks),w=same?ink:pick(ks.filter(k=>k!==ink));
@@ -248,9 +235,9 @@ stroop:{name:'Колір чи слово',dom:'flex',min:[1.5,.8],hint:'Обра
   fig:fig('Типовий час відповіді',bars([['Слово збігається',rt(true)],['Слово заважає',rt(false)]],ms))}},
  low:'Важко відсіяти зайве, що саме лізе в очі. Легке відволікання є однією з ознак РДУГ.',good:'Зайву інформацію вдається відсувати на другий план.',else:'На результат впливають швидкість читання, звичка до української та розрізнення кольорів.'},
 
-time:{name:'Відчуй час',dom:'time',min:[1.5,.6],hint:'Натиснути, коли мине задана кількість секунд',
+time:{name:'Відчуй час',dom:'time',
  how:['Натисни, щоб почати відлік, і натисни ще раз, коли, на твоє відчуття, мине потрібний час.','Не дивися на годинник і не рахуй секунди, навіть подумки.'],
- p:{full:{s:[12,20,7,35]},short:{s:[8,15,11]},try:{s:[5]}},
+ p:{s:[8,14]},
  async run(c){const out=[];for(const [i,s] of shuffle(c.p.s).entries()){
    c.html(lens(`<div class="big">${s}</div>`)+`<p class="ask">${pl(s,'секунда','секунди','секунд')}. Натисни, щоб почати</p>`);await c.sleep(350);const a=await c.press(Infinity);
    c.html(lens('','lit')+`<p class="ask">Натисни, коли мине ${pl(s,'секунда','секунди','секунд')}</p>`);await c.sleep(300);const b=await c.press(s*3500);
@@ -262,9 +249,9 @@ time:{name:'Відчуй час',dom:'time',min:[1.5,.6],hint:'Натиснут�
   fig:fig('Скільки треба і скільки вийшло',[...out].sort((x,y)=>x.s-y.s).map(o=>{const m=Math.max(...out.flatMap(q=>[q.s,q.got]));return hb('Ціль',o.s/m*100,o.s+' с','#c9aab3')+hb('Вийшло',o.got/m*100,dec(o.got)+' с')}).join('<div style="height:8px"></div>'))}},
  low:'Внутрішній відлік часу неточний. При РДУГ це буває часто й відчувається як запізнення та «ще п’ять хвилин».',good:'Відчуття часу точне.',else:'Хвилювання прискорює внутрішній годинник, захоплення чи сонливість сповільнюють.'},
 
-grid:{name:'Знайди всі числа',dom:'sustain',min:[3.5,1.5],hint:'Натискати числа по порядку',
- how:['Числа розкидані по полю. Натискай їх по порядку, починаючи з 1.','Є 3 штрафні. Промах по сусідній клітинці забирає лише чверть штрафного, інше число забирає цілий.','Хаотичне тицяння забирає всі три. Гра триває і після цього, але позначиться на оцінці.'],
- p:{full:{n:8,max:420},short:{n:6,max:180},try:{n:3,max:60}},
+grid:{name:'Знайди всі числа',dom:'sustain',
+ how:['Натискай числа по порядку, починаючи з 1. Є 2 хвилини, знайди якомога більше з 64.','Є 3 штрафні. Промах по сусідній клітинці забирає лише чверть штрафного, інше число забирає цілий.','Натискання навмання забирає всі три. Вправа триває, але оцінка буде нижчою.'],
+ p:{n:8,max:120},
  async run(c){const n=c.p.n,N=n*n,o=shuffle([...Array(N)].map((_,i)=>i+1)),pos={};o.forEach((v,i)=>pos[v]=i);
   const f=c.html(`<div class="ghud"><span>Шукай<b>1</b></span><span class="lamps" aria-label="Штрафні"><i></i><i></i><i></i></span></div><div class="grid" style="grid-template-columns:repeat(${n},1fr)">${o.map(v=>`<button data-v="${v}">${v}</button>`).join('')}</div>`);
   const times=[],err=[];let want=1,pen=0,chaos=0,recent=[];const lamps=()=>f.querySelectorAll('.lamps i').forEach((l,i)=>l.style.setProperty('--f',clamp(3-pen-i)));lamps();
@@ -277,29 +264,29 @@ grid:{name:'Знайди всі числа',dom:'sustain',min:[3.5,1.5],hint:'Н
    lamps();b.classList.add('err');c.after(260,()=>b.classList.remove('err'));try{navigator.vibrate?.(25)}catch{}c.fb(false,'',`Зараз потрібне ${want}`)}
   return{n,times,err,pen,chaos,total:now()-t0}},
  score({n,times,err,pen,chaos,total}){const N=n*n,k=times.length,per=k?total/k/1000:99,st=times.filter(t=>t>10000).length,g=n===8?[7,2.2]:[5,1.4],near=err.filter(e=>e==='near').length;
-  let s=(.65*sc(per,...g)+.35*sc(pen,6,0))*(k/N);if(chaos)s=Math.min(s,3);else if(pen>=3)s=Math.min(s,5);
+  let s=(.65*sc(per,...g)+.35*sc(pen,6,0))*Math.min(1,k/12);if(chaos)s=Math.min(s,3);else if(pen>=3)s=Math.min(s,5);
   return{s,facts:[['Знайдено',`${k} з ${N}`],['Час',dur(total)],['У середньому на число',k?dec(per)+' с':'–'],['Довгі застрягання, понад 10 с',st],['Промахи по сусідній клітинці',near],['Неправильні числа',err.length-near],['Серії тицяння навмання',chaos]],
   say:`Знайдено ${k} з ${N} за ${dur(total)}. `+(chaos?'Були серії швидких натискань навмання, тому оцінка обмежена.':pen>=3?'Штрафні закінчилися, тому оцінка не може бути високою.':err.length-near?`Неправильних чисел: ${err.length-near}.`:'Без неправильних чисел.')+(st?` Пошук ${pl(st,'раз','рази','разів')} застрягав більш як на 10 секунд.`:''),
   fig:trace('Скільки часу пішло на кожне число. Коралові: понад 10 секунд',times.map((t,i)=>({v:t,bad:t>10000,tip:`Число ${i+1}: ${dec(t/1000)} с`})),x=>dec(x/1000,0)+' с')}},
  low:'Довге завдання з дрібними кроками швидко виснажує, темп нерівний або з’являється поспіх. Це схоже на труднощі з тривалим розумовим зусиллям при РДУГ.',good:'Пошук системний, зусилля вистачає до кінця.',else:'На швидкість впливають зір, розмір екрана й досвід із такими таблицями.'},
 
-pvt:{name:'Спалах',dom:'sustain',min:[3,1.2],hint:'Натиснути одразу, як засвітиться',
+pvt:{name:'Спалах',dom:'sustain',
  how:['Коло темне. Щойно воно засвітиться, натисни якнайшвидше.','Паузи різні. Натискання до спалаху рахується як фальстарт.'],
- p:{full:{s:180},short:{s:72},try:{s:11}},
+ p:{s:50},
  async run(c){const t0=now(),tr=[];let fs=0;const f=c.html(lens()),L=$('.lens',f);
   while(now()-t0<c.p.s*1000){L.className='lens';L.innerHTML='';const e=await c.press(rnd(1800,7000));
    if(e){fs++;L.innerHTML='<b>Зарано</b>';await c.sleep(900);continue}
    L.className='lens lit';const t=await c.paint();const r=await c.press(3000),rt=r?r.t-t:3000;if(rt<100)fs++;else tr.push(rt);L.innerHTML=`<div class="big" style="font-size:34px">${r?Math.round(rt):'—'}</div>`;await c.sleep(650)}
   return{tr,fs}},
  score({tr,fs}){const l=tr.filter(x=>x>500).length,m=median(tr),v=cv(tr.filter(x=>x<3000)),n=tr.length||1,h=tr.length>>1,d=median(tr.slice(h))-median(tr.slice(0,h));
-  return{s:tr.length?.4*sc(l/n,.3,0)+.35*sc(m,520,300)+.25*sc(fs/n,.3,0):0,cv:tr.length>7?v:null,facts:[['Типова реакція',ms(m)],['Найшвидша',ms(Math.min(...tr,3000))],['Провали, довші за 500 мс',`${l} з ${tr.length}`],['Фальстарти',fs],['Розкид реакції',pct(v)]],
+  return{s:tr.length?.4*sc(l/n,.3,0)+.35*sc(m,520,300)+.25*sc(fs/n,.3,0):0,facts:[['Типова реакція',ms(m)],['Найшвидша',ms(Math.min(...tr,3000))],['Провали, довші за 500 мс',`${l} з ${tr.length}`],['Фальстарти',fs],['Розкид реакції',pct(v)]],
   say:`Типова реакція ${ms(m)}, провалів ${l} з ${tr.length}, фальстартів ${fs}.`+(d>35?` Під кінець реакція сповільнилася на ${ms(d)}.`:''),
   fig:trace('Реакція на кожен спалах. Коралові: провали уваги, понад 500 мс',tr.map((t,i)=>({v:t,bad:t>500,tip:`Спалах ${i+1}: ${ms(t)}`})),ms,500)}},
  low:'Реакція час від часу «провалюється». Нерівний час відповіді є однією з найстійкіших особливостей РДУГ у дослідженнях.',good:'Реакція швидка й рівна.',else:'Цей тест дуже чутливий до недосипу. Сенсорний екран теж додає кілька десятків мілісекунд.'},
 
-switch:{name:'Зміна правила',dom:'flex',min:[2,1],hint:'Відповідати за правилом, яке змінюється',
+switch:{name:'Зміна правила',dom:'flex',
  how:['Над числом написане правило: «Парне чи непарне?» або «Більше чи менше 5?».','Правило змінюється без попередження. Дивися на нього щоразу.'],
- p:{full:{n:56},short:{n:28},try:{n:8}},
+ p:{n:24},warm:{n:4},
  async run(c){const n=c.p.n,tr=[];let rule=int(0,1),left=int(2,4),num=0;
   for(let i=0;i<n;i++){const sw=left--===0;if(sw){rule^=1;left=int(1,3)}let x;do x=pick([1,2,3,4,6,7,8,9]);while(x===num);num=x;
    const f=c.html(`<p class="ask" style="min-height:2.7em;display:grid;place-items:center"></p>`+lens()+`<div class="two">${(rule?['Менше 5','Більше 5']:['Непарне','Парне']).map((t,j)=>`<button data-v="${j}">${t}</button>`).join('')}</div>`);await c.sleep(320);
@@ -313,9 +300,9 @@ switch:{name:'Зміна правила',dom:'flex',min:[2,1],hint:'Відпов
   fig:fig('Типовий час відповіді',bars([['Те саме правило',rt(false)],['Правило змінилося',rt(true)]],ms))}},
  low:'Важко швидко перебудуватися з одного правила на інше. Труднощі з переключенням трапляються при РДУГ і відчуваються як «зависання» між справами.',good:'Перебудова між правилами легка.',else:'Втома й незвичність завдання теж сповільнюють переключення.'},
 
-nback:{name:'Позаминула літера',dom:'memory',min:[2.5,1.1],hint:'Помітити збіг з літерою два кроки тому',
+nback:{name:'Позаминула літера',dom:'memory',
  how:['Літери з’являються по одній.','Натискай, коли літера така сама, як позаминула. Наприклад, у ряді К, М, К друга «К» є збігом.','Якщо збігу немає, нічого не роби.'],
- p:{full:{n:60},short:{n:27},try:{n:13}},
+ p:{n:22},warm:{n:7},
  async run(c){const A=[...'БГДКЛМНПРСТ'],n=c.p.n,hit=new Set(shuffle([...Array(n-2)].map((_,i)=>i+2)).slice(0,Math.round(n*.3))),s=[],tr=[];
   const f=c.html(lens()+'<button class="wide" data-v="tap">Збіг</button>'),L=$('.lens',f);await c.sleep(500);
   for(let i=0;i<n;i++){const m=hit.has(i);s[i]=m?s[i-2]:pick(A.filter(a=>a!==s[i-2]&&a!==s[i-1]));
@@ -328,9 +315,9 @@ nback:{name:'Позаминула літера',dom:'memory',min:[2.5,1.1],hint:
   fig:fig('Усі збіги по черзі: помічений чи пропущений',dots(m.map(t=>t.r)))}},
  low:'Важко утримувати кілька речей у голові й водночас їх оновлювати. Слабша робоча пам’ять часто супроводжує РДУГ: «зайшов у кімнату й забув навіщо».',good:'Робоча пам’ять добре тримає й оновлює інформацію.',else:'Тест складний для всіх. Тривога й втома помітно знижують результат.'},
 
-stop:{name:'Стоп',dom:'control',min:[3,1.3],hint:'Натискати бік стрілки, але спинитися за сигналом',
+stop:{name:'Стоп',dom:'control',
  how:['З’являється стрілка. Якнайшвидше натисни той бік, куди вона вказує.','Інколи коло стає червоним. Тоді не натискай нічого.','Сигнал підлаштовується під тебе, тому приблизно половина спроб зірветься. Не сповільнюйся, щоб його дочекатися.'],
- p:{full:{n:80},short:{n:36},try:{n:10}},
+ p:{n:28},warm:{n:5},
  async run(c){const n=c.p.n,k=Math.round(n*.25),st=new Set;while(st.size<k){const i=int(1,n-1);if(!st.has(i-1)||!st.has(i-2))st.add(i)}let ssd=c.practice?150:250;const tr=[];
   const f=c.html(lens()+`<div class="two"><button data-v="L" aria-label="Ліворуч">${ic('L')}</button><button data-v="R" aria-label="Праворуч">${ic('R')}</button></div>`),L=$('.lens',f);
   for(let i=0;i<n;i++){L.className='lens';L.innerHTML='';await c.sleep(rnd(500,950));const d=pick('LR'),s=st.has(i);let done=false;
@@ -346,9 +333,9 @@ stop:{name:'Стоп',dom:'control',min:[3,1.3],hint:'Натискати бік 
   fig:fig('Кожен сигнал «стоп»: вдалося спинитися чи ні',dots(st.map(t=>!t.r)))}},
  low:'На скасування дії потрібно більше часу. У дослідженнях час гальмування при РДУГ у середньому довший.',good:'Гальмування швидке: дію вдається скасувати майже на льоту.',else:'Одна коротка спроба дає приблизну цифру. Втома й алкоголь сповільнюють гальмування.'},
 
-mot:{name:'Стеж за кульками',dom:'memory',min:[2.5,1.2],hint:'Не загубити 3 кульки серед 10',
+mot:{name:'Стеж за кульками',dom:'memory',
  how:['Три кульки засвітяться. Запам’ятай їх.','Потім усі стануть однаковими й почнуть рухатися. Стеж за своїми.','Коли рух спиниться, натисни на ці три кульки.'],
- p:{full:{n:9},short:{n:4},try:{n:1}},
+ p:{n:3},
  async run(c){const f=c.html('<canvas></canvas>'),cv=$('canvas',f),x=cv.getContext('2d'),q=Math.min(3,devicePixelRatio||1),B=cv.getBoundingClientRect(),W=B.width,H=B.height;cv.width=W*q;cv.height=H*q;x.scale(q,q);
   const R=clamp(W*.05,15,24),out=[];let sp=W*.3*(c.practice?.75:1);
   const draw=(b,m)=>{x.clearRect(0,0,W,H);b.forEach((o,i)=>{const lit=m==='show'&&o.t||o.sel;x.beginPath();x.arc(o.x,o.y,R,0,7);x.shadowColor=lit?'rgba(255,110,60,.8)':'#7a2a1030';x.shadowBlur=lit?24:8;x.fillStyle=lit?'#ee4f22':'#cf9aa8';x.fill();x.shadowBlur=0;if(m==='end'&&o.t){x.lineWidth=3;x.strokeStyle=o.sel?'#35131f':'#1f86ad';x.beginPath();x.arc(o.x,o.y,R+6,0,7);x.stroke()}})};
@@ -367,7 +354,7 @@ mot:{name:'Стеж за кульками',dom:'memory',min:[2.5,1.2],hint:'Не
   fig:fig('Скільки своїх кульок знайдено в кожному раунді',out.map((o,i)=>hb('Раунд '+(i+1),o/3*100,o+' з 3',o===3?'':'var(--hot)')).join(''))}},
  low:'Важко стежити за кількома речами одночасно. Це може відчуватися як «гублю нитку», коли навколо багато руху.',good:'Увага добре розподіляється між кількома об’єктами.',else:'Досвід у відеоіграх помітно покращує результат, малий екран погіршує.'}
 };
-const BLOCKS=[['last','gonogo','stroop','time'],['grid','pvt','switch'],['nback','stop','mot']],IDS=BLOCKS.flat();
+const IDS=['last','gonogo','stroop','time','grid','pvt','switch','nback','stop','mot'];
 const DOM={sustain:['Тривала увага','Розбий довгу справу на відрізки по 15–25 хвилин із видимим таймером, телефон залиш в іншій кімнаті.'],control:['Самоконтроль','Постав паузу між імпульсом і дією: відкладай покупку на добу, а повідомлення перечитуй перед надсиланням.'],memory:['Робоча пам’ять','Не тримай справи в голові. Одразу записуй їх в одне місце: нотатку, блокнот або календар.'],flex:['Гнучкість і фокус','Завершуй одну справу, запиши наступний крок і лише тоді переходь до іншої. Вимкни сповіщення.'],time:['Відчуття часу','Користуйся видимими таймерами й закладай на справу в півтора раза більше часу, ніж здається.']};
 
 /* ───────── діаграми ───────── */
@@ -396,7 +383,6 @@ const HYP=['Як часто ти совгаєшся на місці, крути�
 const Q=[
  {id:'age',q:'Скільки тобі років?',o:['Менше 17','17–35','36–55','Понад 55']},
  {id:'sleep',q:'Скільки вдалося поспати минулої ночі?',o:['Менше 5 годин','5–6 годин','7–8 годин','Понад 8 годин']},
- {id:'tired',q:'Наскільки сильна втома просто зараз?',o:['Немає','Легка','Помітна','Сильна']},
  {id:'stress',q:'Скільки стресу чи тривоги було за останні два тижні?',o:['Майже не було','Трохи','Багато','Дуже багато']},
  {id:'mood',q:'Як часто за останні два тижні був пригнічений настрій?',o:['Майже не було','Кілька днів','Більшість днів','Майже щодня']},
  ...INA.flatMap((q,i)=>[{id:'i'+i,q,o:FREQ,f:1},{id:'h'+i,q:HYP[i],o:FREQ,f:1}]),
@@ -409,141 +395,98 @@ function survey(a){if(!a||a.harm===undefined)return null;const n=p=>[...Array(9)
  return{ina,hyp,lim,pos:ina>=lim||hyp>=lim,cond,all:cond.every(c=>c[1]),kind:ina>=lim&&hyp>=lim?'комбінованого':ina>=lim?'переважно неуважного':'переважно гіперактивно-імпульсивного'}}
 
 /* ───────── стан ───────── */
-const KEY='promin-v1';let S={mode:'full',a:{},r:{},exits:{},hist:[]};
+const KEY='promin-v2';let S={a:{},r:{},exits:0,hist:[],at:0},active=false;
 try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 const score=(id,raw)=>{const x=T[id].score(raw);x.n=Math.round(clamp(x.s,0,10));return x};
 const label=n=>n<=3?'Дуже слабко':n<=5?'Слабкувато':n<=7?'Непогано':'Сильно',tone=n=>n<=3?'#d8394a':n<=5?'#f0a04f':n<=7?'#6fb9d2':'#1f86ad';
-const nextId=()=>IDS.find(i=>!S.r[i]);
+const complete=()=>IDS.every(i=>S.r[i])&&!!survey(S.a);
+/* правильні й неправильні дії в кожній вправі */
+const split=(a,f)=>{const k=a.filter(f).length;return[k,a.length-k]};
+const COUNT={last:r=>split(r.out,o=>o.type==='ok'),gonogo:r=>split(r.tr,t=>t.no===(t.rt===null)),stroop:r=>split(r.tr,t=>t.ok),time:r=>split(r.out,o=>Math.abs(o.got-o.s)/o.s<=.15),grid:r=>[r.times.length,r.err.length],pvt:r=>{const[a,b]=split(r.tr,t=>t<=500);return[a,b+r.fs]},switch:r=>split(r.tr,t=>t.ok),nback:r=>split(r.tr,t=>t.m===t.r),stop:r=>split(r.tr.filter(t=>!t.s),t=>t.ok),mot:r=>[sum(r.out),r.out.length*3-sum(r.out)]};
 
-/* ───────── кільце: спершу поступ, потім діаграма результатів ───────── */
-function ring(val,next,warm){const R0=66,R1=124,p=(r,a)=>[r*Math.sin(a),-r*Math.cos(a)].map(x=>x.toFixed(2)).join(' '),arc=(r0,r1,i)=>{const s=Math.PI/5,a=i*s+.035,b=(i+1)*s-.035;return`M${p(r0,a)}L${p(r1,a)}A${r1} ${r1} 0 0 1 ${p(r1,b)}L${p(r0,b)}A${r0} ${r0} 0 0 0 ${p(r0,a)}Z`};
- return`<svg class="ring" viewBox="-152 -152 304 304" aria-hidden="true">${IDS.map((id,i)=>{const v=val(id),m=(i+.5)*Math.PI/5,[x,y]=[138*Math.sin(m),-138*Math.cos(m)];
-  return`<path d="${arc(R0,R1,i)}" fill="#fbdcd1" class="seg ${id===next?'next':''}"/>${v===null?'':`<path d="${arc(R0,R0+(R1-R0)*Math.max(.06,v/10),i)}" fill="${warm?'#ff9068':tone(v)}" class="seg on" style="animation-delay:${.15+i*.06}s"/>`}<g transform="translate(${x-9} ${y-9}) scale(.75)" fill="none" stroke="${v===null?'#b08a93':'#bf3f22'}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${P[id]}"/></g>`}).join('')}</svg>`}
-
-/* ───────── екрани ───────── */
-const show=h=>{traces=traces.slice(-40);document.body.classList.remove('testing');$('#stage')?.remove();app.innerHTML=h;scrollTo(0,0)};
-const top_=(t,act='home')=>`<div class="bar noprint"><button class="ic" data-go="${act}" aria-label="Назад">${ic('back')}</button><b>${t}</b><span style="width:36px"></span></div>`;
+/* ───────── екрани: старт → тест → результати ───────── */
+const show=h=>{document.body.classList.remove('testing');$('#stage')?.remove();app.innerHTML=h;scrollTo(0,0)};
+const STEPS=Q.length+IDS.length*4,line=n=>`<div class="bar"><div class="track"><i style="width:${n/STEPS*100}%"></i></div></div>`;
 function toast(t){$('.toast')?.remove();document.body.insertAdjacentHTML('beforeend',`<div class="toast" role="status">${t}</div>`);setTimeout(()=>$('.toast')?.remove(),2400)}
-
 const V={
-home(){const n=IDS.filter(i=>S.r[i]).length,sv=survey(S.a),nx=nextId(),any=n||Object.keys(S.a).length;
- show(`<div class="bar"><b>Промінь</b>${n?'<button class="link" data-go="report">Звіт</button>':''}</div>
- <div class="ringbox">${ring(i=>S.r[i]?10:null,nx,1)}<div class="orb"><b>${n}</b><span>з 10 тестів</span></div></div>
- <div class="stack" style="text-align:center"><h1>${n===10&&sv?'Усе пройдено':any?'Продовжимо?':'Перевір свою увагу'}</h1>
- <p class="mute">${n===10&&sv?'Повна розшифровка вже готова.':any?'Відповіді й результати збережено на цьому пристрої.':'Опитувальник і 10 коротких тестів. Наприкінці буде розшифровка кожного.'}</p>
- <button class="cta" data-go="${sv?nx?'intro:'+nx:'report':'survey'}">${sv?nx?(n?'Далі: ':'Почати: ')+T[nx].name:'Відкрити звіт':Object.keys(S.a).length?'Продовжити опитувальник':'Почати з опитувальника'}</button></div>
- <div class="group"><div class="seg2" role="group" aria-label="Довжина">${[['full','Повна','близько 35 хв'],['short','Коротка','близько 15 хв, грубіша']].map(m=>`<button data-mode="${m[0]}" aria-pressed="${S.mode===m[0]}" ${n?'disabled':''}>${m[1]}<small>${m[2]}</small></button>`).join('')}</div>${n?'<p class="small mute" style="margin-top:8px">Довжину можна змінити, коли почнеш нову перевірку.</p>':''}</div>
- <div class="group"><h3>Опитувальник <span>3–4 хв</span></h3><div class="rows"><button class="row ${sv?'done':''}" data-go="survey">${ic('survey')}<span><b>Звички та самопочуття</b><small>${sv?'Заповнено, можна змінити':'Основа для висновку'}</small></span>${ic(sv?'yes':'go')}</button></div></div>
- ${BLOCKS.map((b,i)=>`<div class="group"><h3>${['Перший','Другий','Третій'][i]} підхід <span>близько ${Math.round(sum(b.map(t=>T[t].min[S.mode==='full'?0:1])))} хв</span></h3><div class="rows">${b.map(t=>`<button class="row ${S.r[t]?'done':''}" data-go="intro:${t}">${ic(t)}<span><b>${T[t].name}</b><small>${T[t].hint}</small></span>${ic(S.r[t]?'yes':'go')}</button>`).join('')}</div></div>`).join('')}
- <div class="group stack"><button class="ghost" data-go="sample">Подивитися приклад звіту</button>${any?'<button class="ghost" data-go="reset">Почати нову перевірку</button>':''}
- <p class="note"><b>Це не діагноз.</b> РДУГ (розлад дефіциту уваги та гіперактивності) підтверджує лише лікар. Застосунок допомагає зрозуміти, чи варто до нього звернутися.</p></div>`)},
-
-survey(i){if(i===undefined){i=Q.findIndex(q=>S.a[q.id]===undefined);if(i<0)i=0}const q=Q[i],v=S.a[q.id],n=q.o.length;
- show(`<div class="bar"><button class="ic" data-go="${i?'survey:'+(i-1):'home'}" aria-label="Назад">${ic('back')}</button><div class="track"><i style="width:${(i+1)/Q.length*100}%"></i></div><span class="small mute">${i+1} з ${Q.length}</span></div>
- <div class="q">${q.f?'<p class="mute">За останні пів року</p>':''}<h1>${q.q}</h1>${q.s?`<p class="mute">${q.s}</p>`:''}</div>
- <div class="opts">${q.o.map((o,k)=>`<button class="opt" data-ans="${i}:${k}" aria-pressed="${q.multi?(v||[]).includes(k):v===k}">${q.f?`<i style="--o:${k/(n-1)}"></i>`:''}${o}</button>`).join('')}${q.multi?`<button class="cta" data-ans="${i}:ok">Далі</button>`:''}</div>`)},
-
-surveyDone(){const nx=nextId();show(`${top_('Опитувальник')}<div class="q" style="text-align:center"><h1>Відповіді збережено</h1><p class="mute">Висновок з’явиться у звіті разом із результатами тестів. Для тестів знайди тихе місце, вимкни сповіщення та постав яскравість на максимум.</p></div><div class="stack"><button class="cta" data-go="${nx?'intro:'+nx:'report'}">${nx?'Перейти до тестів':'Відкрити звіт'}</button><button class="ghost" data-go="home">На головну</button></div>`)},
-
-intro(id,msg){const t=T[id];show(`${top_('')}<div class="q"><div style="width:132px;margin:0 auto 10px">${lens(ic(id)).replace('"lens "','"lens" style="width:132px;color:var(--light)"')}</div>
- ${msg?`<p class="note warn" role="alert">${msg}</p>`:''}<h1>${t.name}</h1><p class="mute">Близько ${dec(t.min[S.mode==='full'?0:1],1).replace(',0','')} хв${S.r[id]?'. Попередній результат буде замінено':''}</p>
- <ul class="ck">${t.how.map(h=>`<li class="y">${ic('go')}<span>${h}</span></li>`).join('')}</ul></div>
- <div class="stack"><button class="cta" data-play="${id}:try">Спробувати на тренуванні</button><button class="ghost" data-play="${id}">Почати без тренування</button></div>`)},
-
-tried(id){show(`${top_('','intro:'+id)}<div class="q" style="text-align:center"><h1>Тренування завершено</h1><p class="mute">Далі справжній тест. Підказок під час нього не буде.</p></div><div class="stack"><button class="cta" data-play="${id}">Почати тест</button><button class="ghost" data-play="${id}:try">Ще одне тренування</button></div>`)},
-
-done(id){const nx=nextId(),b=BLOCKS.find(b=>b.includes(id)),brk=nx&&b.every(i=>S.r[i]),n=IDS.filter(i=>S.r[i]).length;
- show(`<div class="bar"><b>${T[id].name}</b></div><div class="ringbox" style="width:min(76%,300px);margin-top:26px">${ring(i=>S.r[i]?10:null,nx,1)}<div class="orb"><b>${n}</b><span>з 10</span></div></div>
- <div class="q" style="text-align:center;padding:0"><h1>${nx?brk?'Час перепочити':'Записано':'Усі тести пройдено'}</h1><p class="mute">${nx?brk?'Цей підхід завершено. Встань, випий води, відведи очі від екрана хоча б на 5 хвилин. Втома псує результат.':'Оцінку покажемо у звіті, щоб вона не впливала на наступні тести.':survey(S.a)?'Розшифровка готова.':'Лишився опитувальник: без нього висновок буде неповним.'}</p></div>
- <div class="stack"><button class="cta" data-go="${nx?'intro:'+nx:survey(S.a)?'report':'survey'}">${nx?'Далі: '+T[nx].name:survey(S.a)?'Відкрити звіт':'Заповнити опитувальник'}</button><button class="ghost" data-go="home">${brk?'Зробити перерву':'На головну'}</button></div>`)},
-
-reset(){show(`${top_('')}<div class="q"><h1>Почати нову перевірку?</h1><p class="mute">Поточні відповіді й графіки буде стерто. Оцінки завершених тестів залишаться в історії, щоб порівняти їх із новими.</p></div><div class="stack"><button class="cta" data-act="wipe">Почати нову</button><button class="ghost" data-go="home">Залишити поточну</button></div>`)},
-report(){report(S)},sample(){report(sample(),true)}
+start(){active=false;if(location.hash)history.replaceState(null,'',location.pathname+location.search);
+ show(`<div class="start"><div class="sun"></div><h1>Перевірка уваги</h1><p>Тест займе близько 15 хвилин. Робити перерви посередині не можна, тому обери час, коли ніхто не відволікатиме.</p></div>
+ <button class="cta" data-act="begin">Почати тест</button><p class="small mute fine">Це самоперевірка, а не медичний діагноз.</p>`)},
+question(i){const q=Q[i],v=S.a[q.id],n=q.o.length;
+ show(`${line(i)}<div class="q">${q.f?'<p class="mute">За останні пів року</p>':''}<h1>${q.q}</h1>${q.s?`<p class="mute">${q.s}</p>`:''}</div>
+ <div class="opts">${q.o.map((o,k)=>`<button class="opt" data-ans="${i}:${k}" aria-pressed="${q.multi?(v||[]).includes(k):v===k}">${q.f?`<i style="--o:${k/(n-1)}"></i>`:''}${o}</button>`).join('')}${q.multi?`<button class="cta" data-ans="${i}:ok">Далі</button>`:''}</div>
+ <button class="link" data-ask="${i-1}" ${i?'':'style="visibility:hidden"'}>Попереднє запитання</button>`)},
+intro(id,msg){const t=T[id];show(`${line(Q.length+IDS.indexOf(id)*4)}<div class="q">${msg?`<p class="note warn" role="alert">${msg}</p>`:''}<h1>${t.name}</h1>${t.how.map(h=>`<p>${h}</p>`).join('')}${t.warm?'<p class="mute">Спершу кілька пробних спроб із підказками.</p>':''}</div><button class="cta" data-play="${id}">Далі</button>`)},
+results(){active=false;history.replaceState(null,'','#results');report(S)}
 };
 
-/* ───────── запуск тесту ───────── */
+/* ───────── проходження ───────── */
 let lock=null;
-async function play(id,practice){
- const t=T[id],mode=S.mode;app.innerHTML='';document.body.classList.add('testing');$('#stage')?.remove();
- document.body.insertAdjacentHTML('beforeend',`<div id="stage"><div class="shead"><button class="quit">Вийти</button><div class="track" style="${['last','pvt'].includes(id)&&!practice?'visibility:hidden':''}"><i style="width:0"></i></div><span class="small mute">${practice?'Тренування':''}</span></div><div class="field"></div><p class="say" aria-live="polite"></p></div>`);
- const el=$('#stage'),c=cur=new Run(el,practice?t.p.try:t.p[mode],practice);let sure=0;
- el.addEventListener('pointerdown',e=>{if(e.target.closest('.quit'))return;e.preventDefault();c.emit(e.target.closest('[data-v]')?.dataset.v??'tap',e)});
- el.addEventListener('click',e=>{const q=e.target.closest('.quit');if(q){if(sure)return stop();sure=1;q.textContent='Точно вийти?';q.classList.add('sure');setTimeout(()=>{sure=0;q.textContent='Вийти';q.classList.remove('sure')},2500)}else if(e.detail===0){const b=e.target.closest('[data-v]');if(b)c.emit(b.dataset.v,{timeStamp:e.timeStamp})}});
- const stop=()=>{c.abort();cur=null;V.intro(id,'Тест зупинено, результат не записано. Почни знову, коли буде зручно.')};
- try{lock=await navigator.wakeLock?.request('screen')}catch{}
- try{for(const n of [3,2,1]){c.html(`<div class="count">${n}</div>`);await c.sleep(700)}c.html('');await c.sleep(250);
-  const t0=now(),raw=await t.run(c);raw.ms=now()-t0;cur=null;
-  if(practice)V.tried(id);else{raw.at=Date.now();S.r[id]=raw;save();V.done(id)}
- }catch(e){if(e!==ABORT)throw e}finally{try{lock?.release()}catch{}lock=null}}
-document.addEventListener('visibilitychange',()=>{if(!document.hidden||!cur)return;const id=IDS.find(i=>cur.p===T[i].p.try||cur.p===T[i].p[S.mode]),pr=cur.practice;cur.abort();cur=null;if(!pr){S.exits[id]=(S.exits[id]||0)+1;save()}V.intro(id,'Екран згорнуто або вимкнено, тому тест перервано. Результат був би неточним, почни спочатку.')});
-addEventListener('keydown',e=>{if(!cur||e.repeat)return;const k={ArrowLeft:'L',ArrowRight:'R',' ':'tap',Backspace:'k⌫'}[e.key]??(/^\d$/.test(e.key)?'k'+e.key:null);if(k&&!(e.key===' '&&document.activeElement?.matches('[data-v],.quit'))){e.preventDefault();cur.emit(k,e)}});
+async function play(id){
+ const t=T[id],base=Q.length+IDS.indexOf(id)*4;app.innerHTML='';document.body.classList.add('testing');$('#stage')?.remove();
+ document.body.insertAdjacentHTML('beforeend',`<div id="stage"><div class="shead"><div class="track"><i style="width:${base/STEPS*100}%"></i></div></div><div class="field"></div><p class="say" aria-live="polite"></p></div>`);
+ const el=$('#stage'),c=cur=new Run(el,t.p,false);c.id=id;
+ c.progress=f=>{if(!c.practice)$('.shead .track i',el).style.width=(base+f*4)/STEPS*100+'%'};
+ el.addEventListener('pointerdown',e=>{e.preventDefault();c.emit(e.target.closest('[data-v]')?.dataset.v??'tap',e)});
+ el.addEventListener('click',e=>{if(e.detail===0){const b=e.target.closest('[data-v]');if(b)c.emit(b.dataset.v,{timeStamp:e.timeStamp})}});
+ try{navigator.wakeLock?.request('screen').then(l=>{lock?.release();lock=l}).catch(()=>{})}catch{}
+ const count=async()=>{for(const n of [3,2,1]){c.html(`<div class="count">${n}</div>`);await c.sleep(600)}c.html('');await c.sleep(200)};
+ try{
+  if(t.warm){c.practice=true;c.p=t.warm;c.say('Проба');await t.run(c);await c.sleep(700);c.practice=false;c.p=t.p;c.say();c.html('<p class="ask">Тепер по-справжньому, без підказок</p>');await c.sleep(1500)}
+  await count();const t0=now(),raw=await t.run(c);raw.ms=now()-t0;cur=null;S.r[id]=raw;
+  const nx=IDS[IDS.indexOf(id)+1];if(nx)V.intro(nx);else{S.at=Date.now();S.took=S.at-S.t0;save();try{lock?.release()}catch{}lock=null;V.results()}
+ }catch(e){if(e!==ABORT)throw e}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden||!cur)return;const id=cur.id;cur.abort();cur=null;S.exits++;V.intro(id,'Екран було згорнуто, тому ця вправа почнеться спочатку. Вихід буде зазначено в результатах.')});
+addEventListener('beforeunload',e=>{if(active)e.preventDefault()});
+addEventListener('keydown',e=>{if(!cur||e.repeat)return;const k={ArrowLeft:'L',ArrowRight:'R',' ':'tap',Backspace:'k⌫'}[e.key]??(/^\d$/.test(e.key)?'k'+e.key:null);if(k&&!(e.key===' '&&document.activeElement?.matches('[data-v]'))){e.preventDefault();cur.emit(k,e)}});
 
-/* ───────── звіт ───────── */
-function verdict(s,avg,n){
- const low=avg!==null&&avg<5;
- if(!s)return['Висновку поки немає','Тести показують, як увага працює сьогодні, але без опитувальника неможливо сказати, чи схоже це на РДУГ.'];
+/* ───────── результати ───────── */
+function verdict(s,avg){
  if(s.pos&&s.all)return['Є ознаки, схожі на РДУГ',`Відповіді найближчі до ${s.kind} типу, і виконані всі додаткові умови: тривалість, дитинство, кілька сфер життя та помітні перешкоди. Це вагома причина звернутися до психіатра.`];
- if(s.pos)return['Ознаки помітні, картина неповна',`Симптомів достатньо, щоб замислитися (найближче до ${s.kind} типу), але не всі умови для РДУГ підтверджено. Причина може бути іншою, і розібратися допоможе лікар.`];
- if(low)return['Увага просідає, але на РДУГ не схоже','За опитувальником ознак замало, хоча тести дались важко. Частіше так діють недосип, втома, стрес або пригнічений настрій.'];
- return['Виразних ознак РДУГ не видно',n?'Частих симптомів менше за межу, а результати тестів загалом не викликають тривоги.':'Частих симптомів менше за межу. Тести ще не пройдено.']}
-function factors(a){const f=[];if(a.sleep<=1)f.push(a.sleep===0?'Менше 5 годин сну. Це сильно б’є по реакції та увазі, тести варто повторити після нормальної ночі.':'5–6 годин сну. Реакція й пам’ять могли бути гіршими, ніж зазвичай.');if(a.tired>=2)f.push('Помітна втома під час перевірки.');if(a.stress>=2)f.push('Багато стресу чи тривоги. Вона забирає увагу й робочу пам’ять.');if(a.mood>=2)f.push('Пригнічений настрій більшість днів. Він сам може погіршувати зосередження, розкажи про це лікарю.');return f}
+ if(s.pos)return['Ознаки помітні, картина неповна',`Частих ознак достатньо, щоб замислитися (найближче до ${s.kind} типу), але не всі умови для РДУГ підтверджено. Причина може бути іншою, і розібратися допоможе лікар.`];
+ if(avg<5)return['Увага просідає, але на РДУГ не схоже','За відповідями ознак замало, хоча вправи далися важко. Частіше так діють недосип, втома, стрес або пригнічений настрій.'];
+ return['Виразних ознак РДУГ не видно','Частих ознак менше за межу, а результати вправ загалом не викликають тривоги.']}
+function factors(a){const f=[];if(a.sleep<=1)f.push(a.sleep===0?'Менше 5 годин сну. Це сильно б’є по реакції та увазі.':'5–6 годин сну. Реакція й пам’ять могли бути гіршими, ніж зазвичай.');if(a.stress>=2)f.push('Багато стресу чи тривоги. Вона забирає увагу й робочу пам’ять.');if(a.mood>=2)f.push('Пригнічений настрій більшість днів. Він сам може погіршувати зосередження, розкажи про це лікарю.');return f}
 let repText='';
-function report(D,demo){traces=[];
- const R={};IDS.forEach(i=>{if(D.r[i])R[i]=score(i,D.r[i])});const ids=IDS.filter(i=>R[i]),avg=ids.length?mean(ids.map(i=>R[i].n)):null,s=survey(D.a),[vh,vp]=verdict(s,avg,ids.length),fx=factors(D.a);
- const total=sum(ids.map(i=>D.r[i].ms)),sorted=[...ids].sort((a,b)=>R[b].n-R[a].n),best=sorted[0],worst=sorted.at(-1);
- const dom=Object.keys(DOM).map(d=>[d,ids.filter(i=>T[i].dom===d)]).filter(d=>d[1].length).map(([d,l])=>[d,mean(l.map(i=>R[i].n)),l]);
- const prev=!demo&&S.hist.filter(h=>h.mode===D.mode).at(-1),ex=sum(Object.values(D.exits||{})),cvs=ids.map(i=>R[i].cv).filter(x=>x),vr=cvs.length?mean(cvs):null;
- const weak=dom.filter(d=>d[1]<5.5).sort((a,b)=>a[1]-b[1]);
- const todo=[...(s?.pos?['Запишись до психіатра й візьми із собою цей звіт. Діагноз ставлять за розмовою та історією життя.','Розпитай рідних про дитинство, знайди шкільні щоденники чи характеристики.']:[]),...(fx.length?['Повтори перевірку в інший день, після нормального сну й у спокійному стані.']:[]),...weak.slice(0,3).map(d=>DOM[d[0]][1])];
- if(!todo.length)todo.push('Повтори перевірку за кілька тижнів у той самий час дня, щоб побачити динаміку.');if(!s?.pos)todo.push('Якщо труднощі з увагою заважають жити, звернися до лікаря незалежно від цього результату.');
- const lamps=(k,l)=>`<div style="margin-top:14px"><div class="bar" style="min-height:30px"><span>${l}</span><b style="font:600 16px var(--body);white-space:nowrap">${k} з 9</b></div><div class="dots sym">${[...Array(9)].map((_,i)=>`${i===s.lim?'<i class="gap"></i>':''}<i class="${i<k?'on':''}"></i>`).join('')}</div></div>`;
- repText=[`ПРОМІНЬ: перевірка уваги, ${new Date().toLocaleDateString('uk-UA')}${demo?' (ПРИКЛАД, вигадані дані)':''}`,`Режим: ${D.mode==='full'?'повний':'короткий'}`,'',vh,vp,'',
-  ...(s?[`Неуважність: ${s.ina} з 9 частих ознак (межа ${s.lim})`,`Гіперактивність та імпульсивність: ${s.hyp} з 9 (межа ${s.lim})`,...s.cond.map(c=>`${c[0]}: ${c[1]?'так':'ні'+(c[2]?' ('+c[2]+')':'')}`),'']:[]),...(fx.length?['Що могло вплинути:',...fx.map(f=>'- '+f),'']:[]),
-  ...ids.flatMap(i=>[`${T[i].name}: ${R[i].n} з 10, ${label(R[i].n).toLowerCase()}, час ${dur(D.r[i].ms)}`,...R[i].facts.map(f=>`   ${f[0]}: ${f[1]}`)]),'','Межі оцінок орієнтовні, не клінічні норми. Це скринінг, а не діагноз.'].join('\n');
- show(`${top_(demo?'Приклад звіту':'Звіт')}${demo?'<p class="note warn">Це вигадані дані. Так виглядатиме твій звіт після проходження.</p>':''}
- <div class="stack" style="margin-top:14px"><h1>${vh}</h1><p>${vp}</p></div>
- ${ids.length?`<div class="ringbox" style="margin-top:20px">${ring(i=>R[i]?R[i].n:null)}<div class="orb calm"><b>${Math.round(avg)}</b><span>з 10</span></div></div>
- <p class="mute" style="text-align:center">Що довший сегмент, то кращий результат. ${ids.length>1&&R[best].n>R[worst].n?`Найсильніше: «${T[best].name}». Найважче: «${T[worst].name}».`:''} Усі тести разом зайняли ${dur(total)}.${ids.length<10?` Пройдено ${ids.length} з 10.`:''}</p>`:''}
- <section class="sec"><h2>Що кажуть відповіді</h2>${s?`<p>Зафарбовано ознаки, які трапляються часто або дуже часто. Пунктир показує межу: ${s.lim} і більше.</p><div class="card">${lamps(s.ina,'Неуважність')}${lamps(s.hyp,'Гіперактивність та імпульсивність')}<ul class="ck">${s.cond.map(c=>`<li class="${c[1]?'y':''}">${ic(c[1]?'yes':'none')}<span>${c[0]}${c[1]?'':`: <span class="mute">${c[2]||'не підтверджено'}</span>`}</span></li>`).join('')}</ul></div>`:'<p>Саме опитувальник є основою висновку.</p><button class="cta noprint" data-go="survey">Заповнити опитувальник</button>'}</section>
- ${fx.length||ex?`<section class="sec"><h2>Що могло зіпсувати результат</h2><ul class="ck card">${[...fx,...(ex?[`Вихід із застосунку посеред тесту: ${pl(ex,'раз','рази','разів')}.`]:[])].map(f=>`<li>${ic('go')}<span>${f}</span></li>`).join('')}</ul></section>`:''}
- ${dom.length?`<section class="sec"><h2>Сильні та слабкі сторони</h2><p>Середня оцінка тестів, які перевіряють те саме.</p><div class="card">${dom.map(d=>hb(DOM[d[0]][0],d[1]*10,Math.round(d[1])+' з 10',tone(Math.round(d[1])))).join('')}${vr===null?'':`<p class="small mute" style="margin-top:12px">Розкид часу реакції: ${pct(vr)}. ${vr>.32?'Реакція нерівна, то швидка, то повільна. При РДУГ це трапляється часто, але буває і від утоми.':vr>.23?'Помірний розкид.':'Реакція рівна.'}</p>`}</div></section>`:''}
- ${ids.length?`<section class="sec"><h2>Розшифровка тестів</h2><p>Натисни на тест, щоб побачити деталі.</p><div class="stack">${ids.map((i,k)=>{const x=R[i],t=T[i],p=prev?.n?.[i],g=x.n>=8;return`<details class="card" ${i===worst?'open':''}><summary>${ic(i)}<b>${t.name}</b><span class="sc">${x.n}<small> з 10</small></span><span class="mini"><i style="--w:${Math.max(2,x.n*10)};--c:${tone(x.n)}"></i></span><span class="small mute">${label(x.n)} · ${dur(D.r[i].ms)}${p===undefined?'':` · минулого разу ${p}`}</span></summary>
-  <div class="body"><div><h4>Що сталося</h4>${x.say}</div>${x.fig}<div><h4>Що це може означати</h4>${g?t.good:x.n>=6?'Результат у межах очікуваного, хоча є запас. Окремо він ні на що не вказує.':t.low}</div>${g?'':`<div><h4>Які ще можуть бути причини</h4>${t.else}</div>`}<div><h4>Усі цифри</h4><table>${x.facts.map(f=>`<tr><td>${f[0]}</td><td>${f[1]}</td></tr>`).join('')}</table></div>${demo?'':`<button class="link noprint" data-go="intro:${i}" style="justify-self:start">Пройти цей тест ще раз</button>`}</div></details>`}).join('')}</div></section>`:''}
- <section class="sec"><h2>Що робити далі</h2><div class="card"><ol>${todo.map(t=>`<li>${t}</li>`).join('')}</ol></div></section>
- <section class="sec stack"><p class="note"><b>Наскільки цьому вірити.</b> Межі оцінок орієнтовні: їх задано за загальними даними про такі тести, а не за нормами для твого віку. Людина з РДУГ може пройти тести добре, бо вони короткі й нові. Тому висновок спирається на опитувальник, а тести лише доповнюють його.${D.mode==='short'?' Коротка версія має менше спроб, тож її оцінки грубіші.':''}</p>
- <button class="cta noprint" data-act="copy">Скопіювати звіт для лікаря</button>${self===top?'<button class="ghost noprint" data-act="print">Зберегти як PDF</button>':''}<button class="ghost noprint" data-go="home">На головну</button><div id="copybox"></div></section>`)}
-
-/* вигадані дані для прикладу звіту */
-function sample(){const g=(m,s)=>m+s*(rnd()+rnd()+rnd()-1.5)*1.4,r={},t=(n,f)=>[...Array(n)].map((_,i)=>f(i));
- r.last={out:[10,45,18,80,12,30,25,20].map((gap,i)=>({gap,cur:int(10,99),type:['ok','prev','ok','other','prev','ok','prev','near'][i],mind:i%2?i===5?null:'off':'on'})),ms:262e3};
- r.gonogo={tr:t(140,i=>{const no=i%5===3;return{no,rt:no?(i%3?g(300,60):null):i%31===7?null:g(370,120)}}),ms:181e3};
- r.stroop={tr:t(48,i=>({same:i%2===0,ok:i%11!==1,rt:g(i%2?1080:850,190)})),ms:74e3};
- r.time={out:[[12,9.1],[20,14.2],[7,6.3],[35,23.8]].map(([s,got])=>({s,got})),ms:71e3};
- const gt=t(64,i=>i===23||i===47?g(14500,900):Math.max(700,g(3000,1500)));r.grid={n:8,times:gt,err:['near','far','near'],pen:1.5,chaos:0,total:sum(gt),ms:sum(gt)};
- r.pvt={tr:t(34,i=>i%6===4?g(640,90):g(345,60)),fs:3,ms:183e3};
- r.switch={tr:t(56,i=>({sw:i%3===2,ok:i%13!==5,rt:g(i%3===2?1150:820,160)})),ms:94e3};
- r.nback={tr:t(60,i=>{const m=i%10<3;return{m,r:m?i%4!==1:i%17===4}}),ms:141e3};
- r.stop={tr:t(80,i=>{const s=i%4===2,f=s&&i%8===2;return{s,ssd:s?[200,250][i%2?0:1]-(i%3)*25:null,r:s?f:true,ok:!s&&i%19!==3,rt:s&&!f?null:g(480,70)}}),ms:151e3};
- r.mot={out:[3,2,3,2,3,3,1,2,3],ms:128e3};
- const a={age:1,sleep:1,tired:1,stress:2,mood:0,long:0,child:0,where:[0,1],harm:2};INA.forEach((_,i)=>a['i'+i]=[3,4,2,3,3,4,2,4,3][i]);HYP.forEach((_,i)=>a['h'+i]=[3,1,2,3,1,2,2,3,1][i]);
- return{mode:'full',a,r,exits:{}}}
+function report(D){traces=[];
+ const R={},C={};IDS.forEach(i=>{R[i]=score(i,D.r[i]);C[i]=COUNT[i](D.r[i])});const avg=mean(IDS.map(i=>R[i].n)),s=survey(D.a),[vh,vp]=verdict(s,avg),fx=factors(D.a);
+ const ok=sum(IDS.map(i=>C[i][0])),bad=sum(IDS.map(i=>C[i][1])),took=D.took||sum(IDS.map(i=>D.r[i].ms)),prev=D.hist?.at(-1);
+ const dom=Object.keys(DOM).map(d=>[d,mean(IDS.filter(i=>T[i].dom===d).map(i=>R[i].n))]),weak=dom.filter(d=>d[1]<5.5).sort((a,b)=>a[1]-b[1]);
+ if(D.exits)fx.push(`Екран згортався під час вправ: ${pl(D.exits,'раз','рази','разів')}.`);
+ const todo=[...(s.pos?['Запишись до психіатра й візьми із собою ці результати. Діагноз ставлять за розмовою та історією життя.','Розпитай рідних про дитинство, знайди шкільні щоденники чи характеристики.']:[]),...(fx.length?['Повтори тест в інший день, після нормального сну й у спокійному стані.']:[]),...weak.slice(0,3).map(d=>DOM[d[0]][1])];
+ if(!todo.length)todo.push('Повтори тест за кілька тижнів у той самий час дня, щоб побачити динаміку.');if(!s.pos)todo.push('Якщо труднощі з увагою заважають жити, звернися до лікаря незалежно від цього результату.');
+ const lamps=(k,l)=>`<div class="lampset"><div><span>${l}</span><b>${k} з 9</b></div><div class="dots sym">${[...Array(9)].map((_,i)=>`${i===s.lim?'<i class="gap"></i>':''}<i class="${i<k?'on':''}"></i>`).join('')}</div></div>`;
+ repText=[`ПЕРЕВІРКА УВАГИ, ${new Date(D.at||Date.now()).toLocaleDateString('uk-UA')}`,`Правильно: ${ok}, неправильно: ${bad}, час: ${dur(took)}`,'',
+  ...IDS.flatMap(i=>[`${T[i].name}: правильно ${C[i][0]}, неправильно ${C[i][1]}, час ${dur(D.r[i].ms)}, оцінка ${R[i].n} з 10`,...R[i].facts.map(f=>`   ${f[0]}: ${f[1]}`)]),'',vh,vp,'',
+  `Неуважність: ${s.ina} з 9 частих ознак (межа ${s.lim})`,`Гіперактивність та імпульсивність: ${s.hyp} з 9 (межа ${s.lim})`,...s.cond.map(c=>`${c[0]}: ${c[1]?'так':'ні'+(c[2]?' ('+c[2]+')':'')}`),...(fx.length?['','Що могло вплинути:',...fx.map(f=>'- '+f)]:[]),'','Межі оцінок орієнтовні, не клінічні норми. Це самоперевірка, а не діагноз.'].join('\n');
+ show(`<h1 style="margin-top:22px">Результати</h1>
+ <div class="nums"><div><b>${ok}</b><span>правильно</span></div><div><b>${bad}</b><span>неправильно</span></div><div><b>${dur(took).replace(/ хв.*/,'')}</b><span>${took<6e4?'час':'хв загалом'}</span></div></div>
+ <section class="tbl"><div class="th"><span>Вправа</span><span role="img" aria-label="Правильно">✓</span><span role="img" aria-label="Неправильно">✕</span><span>Час</span></div>${IDS.map(i=>{const x=R[i],t=T[i],p=prev?.n?.[i],g=x.n>=8;return`<details><summary><span>${t.name}</span><b>${C[i][0]}</b><b>${C[i][1]}</b><span class="mute">${dur(D.r[i].ms).replace(' хв','').replace(/^(\d+) (\d+) с$/,(_,m,q)=>m+':'+q.padStart(2,'0')).replace(/^(\d+) с$/,(_,q)=>'0:'+q.padStart(2,'0')).replace(/^(\d+)$/,'$1:00')}</span></summary>
+  <div class="body"><p><b>${x.n} з 10, ${label(x.n).toLowerCase()}.</b>${p===undefined?'':` Минулого разу було ${p}.`} ${x.say}</p>${x.fig}<div><h4>Що це може означати</h4>${g?t.good:x.n>=6?'Результат у межах очікуваного, хоча є запас. Окремо він ні на що не вказує.':t.low}</div>${g?'':`<div><h4>Інші можливі причини</h4>${t.else}</div>`}<table>${x.facts.map(f=>`<tr><td>${f[0]}</td><td>${f[1]}</td></tr>`).join('')}</table></div></details>`}).join('')}</section>
+ <p class="small mute" style="margin-top:10px">Натисни на вправу, щоб побачити подробиці.</p>
+ <section class="sec"><h2>${vh}</h2><p class="lead">${vp}</p>${lamps(s.ina,'Неуважність')}${lamps(s.hyp,'Гіперактивність та імпульсивність')}<p class="small mute">Зафарбовано ознаки, які трапляються часто. Пунктир позначає межу: ${s.lim} і більше.</p>
+ <ul class="ck">${s.cond.map(c=>`<li class="${c[1]?'y':''}">${ic(c[1]?'yes':'none')}<span>${c[0]}${c[1]?'':`: <span class="mute">${c[2]||'не підтверджено'}</span>`}</span></li>`).join('')}</ul></section>
+ <section class="sec"><h2>Сильні та слабкі сторони</h2><div class="plain">${dom.map(d=>hb(DOM[d[0]][0],d[1]*10,Math.round(d[1])+' з 10',tone(Math.round(d[1])))).join('')}</div></section>
+ ${fx.length?`<section class="sec"><h2>Що могло вплинути</h2>${fx.map(f=>`<p>${f}</p>`).join('')}</section>`:''}
+ <section class="sec"><h2>Рекомендації</h2><ol>${todo.map(t=>`<li>${t}</li>`).join('')}</ol></section>
+ <p class="small mute" style="margin:30px 0 18px">Це самоперевірка, а не діагноз. Межі оцінок орієнтовні, не клінічні норми. Висновок спирається на відповіді про звички, а вправи його доповнюють.</p>
+ <div class="stack noprint"><button class="cta" data-act="copy">Скопіювати результати</button><button class="ghost" data-act="again">Пройти ще раз</button><div id="copybox"></div></div>`)}
 
 /* ───────── керування ───────── */
-document.addEventListener('click',async e=>{const b=e.target.closest('[data-go],[data-mode],[data-ans],[data-play],[data-act]');if(!b||b.disabled)return;const d=b.dataset;
- if(d.go){const [v,x]=d.go.split(':');V[v](v==='survey'&&x!==undefined?+x:x)}
- else if(d.mode){S.mode=d.mode;save();V.home()}
- else if(d.play){const [id,p]=d.play.split(':');play(id,!!p)}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-ans],[data-ask],[data-play],[data-act]');if(!b)return;const d=b.dataset;
+ if(d.play)play(d.play);
+ else if(d.ask)V.question(+d.ask);
  else if(d.ans){const [i,k]=d.ans.split(':'),q=Q[i];
-  if(q.multi){if(k==='ok'){S.a[q.id]??=[]}else{const l=S.a[q.id]||[];S.a[q.id]=l.includes(+k)?l.filter(x=>x!==+k):[...l,+k];save();b.setAttribute('aria-pressed',S.a[q.id].includes(+k));return}}
+  if(q.multi){if(k==='ok')S.a[q.id]??=[];else{const l=S.a[q.id]||[];S.a[q.id]=l.includes(+k)?l.filter(x=>x!==+k):[...l,+k];b.setAttribute('aria-pressed',S.a[q.id].includes(+k));return}}
   else{S.a[q.id]=+k;b.parentNode.querySelectorAll('.opt').forEach(o=>o.setAttribute('aria-pressed',o===b))}
-  save();if(b.parentNode.dataset.busy)return;b.parentNode.dataset.busy=1;setTimeout(()=>+i+1<Q.length?V.survey(+i+1):V.surveyDone(),q.multi?0:220)}
- else if(d.act==='wipe'){const n={};IDS.forEach(i=>{if(S.r[i])n[i]=score(i,S.r[i]).n});if(Object.keys(n).length)S.hist=[...S.hist,{at:Date.now(),mode:S.mode,n}].slice(-30);S.a={};S.r={};S.exits={};save();V.home()}
- else if(d.act==='print'){document.querySelectorAll('details').forEach(x=>x.open=true);print()}
- else if(d.act==='copy'){try{await navigator.clipboard.writeText(repText);toast('Звіт скопійовано')}catch{$('#copybox').innerHTML='<p class="small mute">Виділи текст і скопіюй його вручну:</p><textarea readonly></textarea>';$('#copybox textarea').value=repText;$('#copybox textarea').select()}}
+  if(b.parentNode.dataset.busy)return;b.parentNode.dataset.busy=1;setTimeout(()=>+i+1<Q.length?V.question(+i+1):V.intro(IDS[0]),q.multi?0:180)}
+ else if(d.act==='begin'){if(complete()){const n={};IDS.forEach(i=>n[i]=score(i,S.r[i]).n);S.hist=[...S.hist,{at:S.at,n}].slice(-30);save()}S.a={};S.r={};S.exits=0;S.t0=Date.now();active=true;V.question(0)}
+ else if(d.act==='again')V.start();
+ else if(d.act==='copy'){try{await navigator.clipboard.writeText(repText);toast('Скопійовано')}catch{$('#copybox').innerHTML='<p class="small mute">Виділи текст і скопіюй його вручну:</p><textarea readonly></textarea>';$('#copybox textarea').value=repText;$('#copybox textarea').select()}}
 });
-window.PROMIN={speed(x){SPEED=x},T,S,score,V,survey,sample};
-V.home();
+window.PROMIN={speed(x){SPEED=x},T,S,score,COUNT,V,survey};
+if(location.hash==='#results'&&complete())V.results();else V.start();
 }</script>
 </body>
 </html>
